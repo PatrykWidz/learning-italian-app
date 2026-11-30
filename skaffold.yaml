@@ -3,10 +3,15 @@ kind: Config
 metadata:
   name: learning-italian
 build:
+  local:
+    push: false
   artifacts:
     - image: learning-italian
       docker:
         dockerfile: Dockerfile
 manifests:
-  rawYaml:
-    - kubernetes/app-deployment.yaml
+  kustomize:
+    paths:
+      - kubernetes
+deploy:
+  kubectl: {}

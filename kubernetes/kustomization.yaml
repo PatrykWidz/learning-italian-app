@@ -1,0 +1,10 @@
+# Deploy everything with:  kubectl apply -k kubernetes/
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: learning-italian
+resources:
+  - namespace.yaml
+  - mysql-secret.yaml
+  - mysql-pv.yaml
+  - mysql-deployment.yaml
+  - app-deployment.yaml
