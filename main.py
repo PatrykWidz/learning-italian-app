@@ -172,9 +172,10 @@ def import_words():
     word_list = imported_words_df.to_dict(orient="records")
 
     dict_repo = DictionaryRepository(Session())
-    dict_repo.add_word_list(word_list)
+    added_count = dict_repo.add_word_list(word_list)
+    skipped_count = len(word_list) - added_count
 
-    return "Dictionary updated!"
+    return f"Dictionary updated! Added {added_count} new word(s), skipped {skipped_count} already in the dictionary."
 
 @app.route("/update-practice-history", methods=["POST"])
 def update_practice_history():

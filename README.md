@@ -60,7 +60,7 @@ The app is at **http://localhost:30080** (or `http://<node-ip>:30080`).
 On kind, NodePorts aren't published to the host unless you map them; use port-forwarding instead:
 `kubectl -n learning-italian port-forward svc/learning-italian-service 8080:8080` → http://localhost:8080
 
-The database starts empty. Import the words from `dictionary.csv` **once** (a second run fails on the unique constraint):
+The database starts empty. Import the words from `dictionary.csv` (safe to re-run: words already in the database are skipped):
 
 ```bash
 curl http://localhost:30080/import-words
