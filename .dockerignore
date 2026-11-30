@@ -1,0 +1,7 @@
+.git
+.idea
+.env
+kubernetes
+skaffold.yaml
+**/__pycache__
+*.pyc

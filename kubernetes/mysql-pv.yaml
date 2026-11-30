@@ -1,28 +1,33 @@
-# MySQL persistence volume definition
+# Vanilla Kubernetes ships without a dynamic storage provisioner, so the volume is
+# declared manually as a hostPath on the node. The directory is created if missing.
+# On a multi-node cluster, MySQL must always land on the same node (see nodeSelector
+# hint in mysql-deployment.yaml) or the data will not follow it.
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: mysql-pv-volume
+  name: learning-italian-mysql-pv
   labels:
-    type: local
+    app: mysql
 spec:
   storageClassName: manual
   capacity:
-    storage: 500M
+    storage: 1Gi
   accessModes:
     - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: "/Users/pwidz/patollo/database"
+    path: /var/lib/learning-italian/mysql
+    type: DirectoryOrCreate
 ---
-#MySQL database persistence volume claim definition
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: mysql-pv-claim
 spec:
   storageClassName: manual
+  volumeName: learning-italian-mysql-pv
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 500M
+      storage: 1Gi
